@@ -223,6 +223,18 @@ final class KeyboardWebCapture: NSObject, WKNavigationDelegate, WKUIDelegate, WK
         decisionHandler(type == .microphone ? .grant : .deny)
     }
 
+    /// In Lockdown Mode WebKit shows an app's first web view a "Lockdown Mode is Turned On" alert,
+    /// and UIKit ends a keyboard that makes one (`UIAlertController` asserts there), so iOS went
+    /// back to the previous keyboard each time Hex opened. Handled without a word here: the page's
+    /// `capability` answer has the bar say what Lockdown Mode blocks.
+    func webView(
+        _ webView: WKWebView,
+        showLockdownModeFirstUseMessage message: String,
+        completionHandler: @escaping @MainActor (WKDialogResult) -> Void
+    ) {
+        completionHandler(.handled)
+    }
+
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         isLoaded = false
         didStop()

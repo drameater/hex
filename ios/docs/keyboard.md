@@ -26,8 +26,11 @@ never record there ("Lockdown Mode blocks dictation in the keyboard", Open Hex).
 reports it: the capture page asks its own API as it loads and the answer is kept in the App
 Group (`KeyboardCaptureAvailability`, stamped with the iOS version, since an update may lift or
 add the restriction), so the keyboard hands the dictation to Hex — where dictation uses
-AVAudioEngine and still works — and says why first. With a warm session the bar's Hex mark
-dictates as Dictate does; VoiceOver names it for what it does.
+AVAudioEngine and still works — and says why first. WebKit also shows an app's first web view
+in Lockdown Mode an alert, which ends a keyboard extension, so `KeyboardWebCapture` answers
+`showLockdownModeFirstUseMessage` itself (checked in the iOS 27.3 simulator with WebKit's own
+Lockdown Mode test switch; unverified on a physical iPhone).
+With a warm session the bar's Hex mark dictates as Dictate does; VoiceOver names it for what it does.
 In-keyboard dictation listens from touch-down, so a tap's or hold's first
 words are kept; moving
 more than 10 pt first opens the style menu, dropping that capture; releasing over a row picks it, and releasing elsewhere leaves
